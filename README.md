@@ -97,6 +97,18 @@ Xác suất/pity đổi qua `GIFT_RATE_*`, `GIFT_PITY_*`. Kết quả quay lưu 
 - Mật khẩu tạo ngẫu nhiên 16 ký tự, băm `scrypt` + salt 16 byte; chỉ gửi cho user một lần qua DM. File `data/users.json` không chứa mật khẩu plaintext và đã được gitignore.
 - Không spawn MCP server hay browser ngầm. Chỉ spawn 1 tiến trình `llama-server` CPU, tự restart nếu chết, kill lúc bot tắt. Mọi request AI đi qua một hàng đợi; cache JSON tự dọn trên `/tmp`.
 - Giải nén binary cần `tar` (hoặc `unzip` nếu asset dạng zip) có sẵn trong image; bot báo rõ nếu thiếu. Không cần compiler/cmake. Test dùng HTTP mock nên không cần mạng/model.
+- `llamaServer.js` chép **toàn bộ** thư mục chứa binary (mọi `.so*`, giữ symlink/quyền), ghi marker `bin/.installed` (tag + tên asset). Nếu marker mất hoặc `ldd` báo thiếu `.so` của archive, bot xoá `./bin` và tải lại sạch. Spawn với `cwd=./bin` và `LD_LIBRARY_PATH=<đường dẫn tuyệt đối ./bin>:<biến cũ>`.
+- Trước khi spawn, chạy `ldd` và log **nguyên dòng** `... => not found`, phân loại thiếu lib của archive hay lib hệ thống (`libgomp`, `libstdc++`, `libcurl`...). Nếu asset lỗi, thử asset CPU x64 khác trong cùng release một lần. Restart tối đa 3 lần cùng một lỗi rồi dừng hẳn: `/chat` báo "AI không khả dụng" kèm lý do, không spam log.
+
+**Log mong đợi khi thành công:**
+```
+[llama-server] Release b12804 · asset: llama-b12804-bin-ubuntu-x64.tar.gz
+[llama-server] Đã giải nén 60 file vào /home/container/bin: llama-server, libllama.so.1, ...
+[llama-server] Cài xong llama-b12804-bin-ubuntu-x64.tar.gz
+[llama-server] spawn pid=123 cwd=/home/container/bin LD_LIBRARY_PATH=/home/container/bin
+[llama-server] health OK tại http://127.0.0.1:8080 (pid=123)
+[AI] llama-server http://127.0.0.1:8080 | ctx=2048 | threads=2 | maxTokens=512
+```
 - Các lệnh game đã bị xóa theo yêu cầu.
 
 ## 8. Kiểm tra

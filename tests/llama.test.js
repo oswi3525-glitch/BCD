@@ -2,6 +2,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import path from 'node:path';
 
 let lastPayload = null;
 let requestCount = 0;
@@ -52,6 +53,28 @@ test('chọn asset CPU x64 theo tên, loại GPU/arm', () => {
   ];
   assert.equal(llamaServer.pickCpuAsset(assets).name, 'llama-b999-bin-ubuntu-x64.tar.gz');
   assert.equal(llamaServer.pickCpuAsset([assets[1], assets[2]]), null);
+});
+
+test('spawn dùng cwd/LD_LIBRARY_PATH và tham số --jinja/--parallel 1', () => {
+  const args = llamaServer.buildSpawnArgs('/models/model.gguf');
+  assert.deepEqual(args.slice(0, 2), ['-m', '/models/model.gguf']);
+  assert.ok(args.includes('--jinja'));
+  assert.ok(args.includes('--parallel') && args[args.indexOf('--parallel') + 1] === '1');
+  assert.ok(buildSpawnEnvCheck().includes(path.resolve('bin')));
+});
+
+function buildSpawnEnvCheck() {
+  const env = llamaServer.buildSpawnEnv();
+  return env.LD_LIBRARY_PATH;
+}
+
+test('phân loại thư viện thiếu: archive hay hệ thống', () => {
+  const result = llamaServer.classifyMissing([
+    'libllama.so.1 => not found',
+    'libgomp.so.1 => not found',
+  ]);
+  assert.deepEqual(result.fromArchive, ['libllama.so.1 => not found']);
+  assert.deepEqual(result.fromSystem, ['libgomp.so.1 => not found']);
 });
 
 test('loadModel/ask dùng HTTP, cache và lịch sử hội thoại', async () => {
