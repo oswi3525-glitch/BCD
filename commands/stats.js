@@ -26,7 +26,7 @@ export default {
         color: COLORS.success,
         fields: [
           { name: '🧠 RAM', value: `RSS ${data.rssMB}MB · Heap ${data.heapMB}MB`, inline: true },
-          { name: '🤖 Model LFM2', value: ctx.ai.isReady() ? (ctx.ai.isBusy() ? 'đang xử lý' : 'sẵn sàng') : 'chưa tải', inline: true },
+          { name: '🤖 Model', value: ctx.ai.isReady() ? (ctx.ai.isBusy() ? 'đang xử lý' : 'sẵn sàng') : 'chưa tải', inline: true },
           { name: '👥 Mã hiệu', value: String(users.count()), inline: true },
           { name: '🎉 Sự kiện', value: events.getEvent()?.name ?? 'không có', inline: true },
           { name: '🌐 HTTP API', value: config.httpEnabled ? `bật (:${config.httpPort})` : 'tắt', inline: true },

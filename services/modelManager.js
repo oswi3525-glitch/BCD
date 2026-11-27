@@ -1,6 +1,8 @@
-// services/modelManager.js - Tự tải GGUF LFM2-350M nếu thiếu (stream, không buffer vào RAM)
+// services/modelManager.js - Tự tải GGUF bằng fetch stream (không cần build)
 import fs from 'node:fs';
 import path from 'node:path';
+import { Readable, Transform } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { config } from '../utils/config.js';
 
 let pending = null;
@@ -22,6 +24,44 @@ function isValidModel(file) {
   }
 }
 
+/** Tải stream xuống file tạm rồi rename, không buffer cả trăm MB trong RAM. */
+async function download(url, target) {
+  const response = await fetch(url, {
+    headers: { 'User-Agent': 'BND/2.0 (+llama-server)' },
+    signal: AbortSignal.timeout(15 * 60 * 1000),
+  });
+  if (!response.ok || !response.body) {
+    throw new Error(`HTTP ${response.status} khi tải ${url}`);
+  }
+
+  const total = Number(response.headers.get('content-length')) || 0;
+  const temp = `${target}.${process.pid}.tmp`;
+  let downloaded = 0;
+  let lastPercent = -1;
+
+  const counter = new Transform({
+    transform(chunk, _encoding, callback) {
+      downloaded += chunk.byteLength;
+      if (total) {
+        const percent = Math.floor((downloaded / total) * 10) * 10;
+        if (percent !== lastPercent) {
+          lastPercent = percent;
+          console.log(`[Model] ${percent}% · ${Math.round(downloaded / 1048576)}/${Math.round(total / 1048576)} MB`);
+        }
+      }
+      callback(null, chunk);
+    },
+  });
+
+  try {
+    await pipeline(Readable.fromWeb(response.body), counter, fs.createWriteStream(temp));
+    await fs.promises.rename(temp, target);
+  } catch (error) {
+    await fs.promises.unlink(temp).catch(() => {});
+    throw error;
+  }
+}
+
 async function ensure() {
   const target = path.resolve(config.modelPath);
   if (isValidModel(target)) return { path: target, downloaded: false };
@@ -32,30 +72,12 @@ async function ensure() {
     );
   }
 
-  console.log('[Model] Chưa có GGUF, đang tải LFM2-350M Q4_K_M (~219MB) từ Hugging Face...');
+  console.log(`[Model] Chưa có GGUF, đang tải ${path.basename(config.modelPath)} từ Hugging Face...`);
   fs.mkdirSync(path.dirname(target), { recursive: true });
 
   try {
-    const { resolveModelFile } = await import('node-llama-cpp');
-    let lastPercent = -1;
-    const resolved = await resolveModelFile(config.modelDownloadUrl, {
-      directory: path.dirname(target),
-      fileName: path.basename(target),
-      cli: false,
-      onProgress: ({ totalSize, downloadedSize }) => {
-        if (!totalSize) return;
-        const percent = Math.floor((downloadedSize / totalSize) * 10) * 10;
-        if (percent !== lastPercent) {
-          lastPercent = percent;
-          console.log(`[Model] ${percent}% · ${Math.round(downloadedSize / 1048576)}/${Math.round(totalSize / 1048576)} MB`);
-        }
-      },
-    });
-
-    const downloaded = path.resolve(resolved);
-    if (downloaded !== target) await fs.promises.rename(downloaded, target).catch(() => {});
+    await download(config.modelDownloadUrl, target);
     if (!isValidModel(target)) throw new Error('File tải về không phải GGUF hợp lệ hoặc dung lượng quá nhỏ.');
-
     console.log(`[Model] Đã sẵn sàng ${path.basename(target)} (${Math.round(fs.statSync(target).size / 1048576)}MB).`);
     return { path: target, downloaded: true };
   } catch (error) {

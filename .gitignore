@@ -1,6 +1,7 @@
 node_modules/
 .env
 models/*.gguf
+bin/
 data/users.json
 *.log
 .DS_Store

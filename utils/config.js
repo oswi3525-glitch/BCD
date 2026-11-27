@@ -29,11 +29,22 @@ export const config = {
   autoRegisterCommands: boolEnv('AUTO_REGISTER_COMMANDS'),
   adminIds: (process.env.ADMIN_IDS ?? '').split(',').map((id) => id.trim()).filter(Boolean),
 
-  modelPath: path.resolve(process.env.MODEL_PATH || './models/lfm2-350m.gguf'),
+  // Qwen2.5-0.5B-Instruct hỗ trợ tiếng Việt tốt hơn LFM2-350M (vốn không có tiếng Việt)
+  modelPath: path.resolve(process.env.MODEL_PATH || './models/qwen2.5-0.5b-instruct-q4_k_m.gguf'),
   modelAutoDownload: boolEnv('MODEL_AUTO_DOWNLOAD', true),
   modelDownloadUrl: process.env.MODEL_DOWNLOAD_URL
-    || 'https://huggingface.co/unsloth/LFM2-350M-GGUF/resolve/main/LFM2-350M-Q4_K_M.gguf',
+    || 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf',
+  modelName: process.env.MODEL_NAME || 'qwen2.5-0.5b-instruct',
   modelMinBytes: intEnv('MODEL_MIN_BYTES', 100 * 1024 * 1024, 1024),
+
+  // llama-server prebuilt (không biên dịch llama.cpp)
+  llamaPort: clamp(intEnv('LLAMA_PORT', 8080, 1), 1, 65535),
+  llamaHttpUrl: process.env.LLAMA_HTTP_URL || '',
+  llamaServerBin: path.resolve(process.env.LLAMA_SERVER_BIN || './bin/llama-server'),
+  llamaAutoDownload: boolEnv('LLAMA_AUTO_DOWNLOAD', true),
+  llamaStartupTimeout: intEnv('LLAMA_STARTUP_TIMEOUT', 120000, 1000),
+  llamaRequestTimeout: intEnv('LLAMA_REQUEST_TIMEOUT', 60000, 1000),
+
   contextSize: intEnv('AI_CONTEXT_SIZE', 2048, 256),
   maxSessions: intEnv('AI_MAX_SESSIONS', 1, 1),
   threads: intEnv('AI_MAX_THREADS', 2, 1),

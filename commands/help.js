@@ -24,7 +24,7 @@ export default {
     await interaction.reply({
       embeds: [embed({
         title: '🤖 BND — BitNetDiscord',
-        description: 'LFM2-350M chạy trực tiếp, xử lý tuần tự. Không còn lệnh game.',
+        description: 'Qwen2.5-0.5B-Instruct chạy local, xử lý tuần tự. Không còn lệnh game.',
         color: COLORS.info,
         fields: COMMANDS.map(([name, value]) => ({ name, value, inline: false })),
         footer: 'Nhắn riêng với BND để chat và điểm danh quà',

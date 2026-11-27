@@ -12,8 +12,9 @@ test('system prompt đúng yêu cầu', () => {
   assert.match(config.systemPrompt, /Không biết thì nói không biết/);
 });
 
-test('model LFM2 và độ dài text 150-1024', () => {
-  assert.match(config.modelPath, /lfm2-350m\.gguf$/);
+test('model mặc định và độ dài text 150-1024', () => {
+  assert.match(config.modelPath, /qwen2\.5-0\.5b-instruct-q4_k_m\.gguf$/);
+  assert.equal(config.modelName, 'qwen2.5-0.5b-instruct');
   assert.equal(config.contextSize, 2048);
   assert.ok(config.maxTokens >= 150 && config.maxTokens <= 1024);
 });

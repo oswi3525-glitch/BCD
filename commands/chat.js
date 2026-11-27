@@ -3,11 +3,12 @@ import { SlashCommandBuilder } from 'discord.js';
 import * as ai from '../services/ai.js';
 import * as users from '../services/userStore.js';
 import { checkCooldown, splitMessage } from '../utils/index.js';
+import { config } from '../utils/config.js';
 
 export default {
   data: new SlashCommandBuilder()
     .setName('chat')
-    .setDescription('Trò chuyện với BND (LFM2-350M)')
+    .setDescription('Trò chuyện với BND')
     .addStringOption((option) => option
       .setName('content')
       .setDescription('Nội dung bạn muốn hỏi')
@@ -31,7 +32,7 @@ export default {
       return;
     }
     if (!ai.isReady()) {
-      await source.reply('❌ Model LFM2 chưa sẵn sàng. Kiểm tra file `models/lfm2-350m.gguf`.').catch(() => {});
+      await source.reply(`❌ Model chưa sẵn sàng. Kiểm tra file \`${config.modelPath}\`.`).catch(() => {});
       return;
     }
 

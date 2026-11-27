@@ -1,4 +1,4 @@
-// bot.js - BND: nạp lệnh, tải LFM2, Discord events, DM, chống spam, HTTP API
+// bot.js - BND: nạp lệnh, tải model local, Discord events, DM, chống spam, HTTP API
 import 'dotenv/config';
 import { Client, Collection, GatewayIntentBits, Events } from 'discord.js';
 import { config } from './utils/config.js';
@@ -47,7 +47,7 @@ function rateLimited(userId) {
 
 client.once(Events.ClientReady, async (readyClient) => {
   console.log(`✅ ${readyClient.user.tag} online | ${readyClient.guilds.cache.size} server`);
-  readyClient.user.setActivity('/help · LFM2 350M', { type: 0 });
+  readyClient.user.setActivity('/help · Qwen2.5 0.5B', { type: 0 });
 
   users.init();
   music.initMusic(readyClient);
@@ -170,8 +170,8 @@ try {
 
 ctx.modelLoad = ai.loadModel()
   .then((ready) => {
-    if (!ready) console.warn('[AI] Chưa có model LFM2; các lệnh khác vẫn dùng được.');
-    else client.user?.setActivity('/help · LFM2 350M', { type: 0 });
+    if (!ready) console.warn('[AI] Chưa có model local; các lệnh khác vẫn dùng được.');
+    else client.user?.setActivity('/help · Qwen2.5 0.5B', { type: 0 });
   })
   .catch((error) => console.error('[AI] Tải model nền thất bại:', error?.message ?? error));
 

@@ -1,21 +1,23 @@
 # BND — BitNetDiscord
 
-Bot Discord chạy **LFM2-350M GGUF trực tiếp** bằng `node-llama-cpp`, không dùng API AI bên ngoài. Thiết kế cho Pterodactyl (Node.js 24, 2GB RAM, không cần sudo). Xử lý AI tuần tự, context 2048, độ dài text cho phép **150–1024 token** (mặc định 512).
+Bot Discord chạy **Qwen2.5-0.5B-Instruct GGUF** qua `llama-server` **prebuilt** (không biên dịch llama.cpp, không cần compiler/cmake/sudo). Không dùng API AI bên ngoài. Thiết kế cho Pterodactyl (Node.js 24, 2GB RAM). Xử lý AI tuần tự, context 2048, độ dài text cho phép **150–1024 token** (mặc định 512).
 
-> ✅ Khi khởi động, bot **tự tải** `LFM2-350M-Q4_K_M.gguf` (~219MB) từ Hugging Face nếu `./models/lfm2-350m.gguf` chưa có, kiểm tra magic `GGUF` rồi load luôn. Có thể tắt bằng `MODEL_AUTO_DOWNLOAD=false` hoặc đổi `MODEL_DOWNLOAD_URL`. Nếu tải lỗi, bot vẫn chạy các lệnh khác và chỉ `/chat` báo lỗi.
+> Đổi từ LFM2-350M sang Qwen2.5-0.5B-Instruct vì LFM2 chỉ hỗ trợ 8 ngôn ngữ (không có tiếng Việt), cho output tiếng Việt kém. Cùng hạ tầng llama-server; muốn đổi model chỉ cần sửa `MODEL_PATH`, `MODEL_DOWNLOAD_URL`, `MODEL_NAME`.
+
+> ✅ Khi khởi động, bot **tự tải** `qwen2.5-0.5b-instruct-q4_k_m.gguf` (~469MB) từ Hugging Face nếu thiếu (kiểm tra magic `GGUF`) và tự tải binary `llama-server` CPU x64 từ GitHub release (~22MB, chọn asset theo tên, không ghi cứng). Giải nén bằng `tar`/`unzip` có sẵn trong image, `chmod +x`, lưu ở `./bin` để dùng lại. Nếu tải lỗi, bot vẫn chạy các lệnh khác và chỉ `/chat` báo lỗi.
 
 ## 1. Cài đặt
 
 ```bash
-npm install
+npm install --omit=dev
 cp .env.example .env
 # Điền DISCORD_TOKEN, DISCORD_CLIENT_ID, ADMIN_IDS, API_KEY
-# Không cần upload: bot tự tải models/lfm2-350m.gguf lúc khởi động
+# Không cần upload model/binary: bot tự tải lúc khởi động
 npm run register
 npm start
 ```
 
-Pterodactyl: Startup Command = `npm start`. Nếu bật HTTP API, mở port `HTTP_PORT` trong panel. `USER_DATA_FILE` nên trỏ vào thư mục persistent. Bot login Discord trước rồi tải/load model trong nền, nên lần đầu vẫn lên mạng ngay; `/chat` sẽ sẵn sàng sau khi tải xong.
+Pterodactyl: có thể dùng Startup Command `npm install --omit=dev && npm run register; npm start`. Mở port `HTTP_PORT` nếu bật HTTP API và giữ `LLAMA_PORT` là cổng nội bộ (127.0.0.1). `USER_DATA_FILE`, `./models`, `./bin` nên nằm ở thư mục persistent. Bot login Discord trước rồi tải model/binary và spawn server trong nền; `/chat` sẵn sàng sau khi `/health` trả OK.
 
 ## 2. Cấu trúc
 
@@ -23,8 +25,9 @@ Pterodactyl: Startup Command = `npm start`. Nếu bật HTTP API, mở port `HTT
 bot.js                  Event Discord, DM, rate limit, khởi động HTTP API
 commands/               Slash command + flow DM (dangky/login/diemanh)
 services/
-  ai.js                 LFM2 + hàng đợi tuần tự + cache + đo thời gian
+  ai.js                 HTTP /v1/chat/completions + queue/cache/metrics (giữ export cũ)
   modelManager.js       Tự tải GGUF nếu thiếu (stream, kiểm tra magic GGUF)
+  llamaServer.js        Tải binary prebuilt, spawn/health/restart/kill llama-server
   userStore.js          Mã hiệu riêng, mật khẩu băm scrypt, lưu JSON nguyên tử
   eventService.js       Sự kiện lễ, quà theo xác suất + pity
   announce.js           Gửi thông báo webhook và/hoặc kênh Discord
@@ -44,7 +47,7 @@ Các service game cũ (`steam.js`, `lol.js`, `lienquan.js`, `pubg.js`, `freefire
 
 | Lệnh | Chức năng |
 |---|---|
-| `/chat <nội dung>` | Chat LFM2; cũng chat tự nhiên khi nhắn riêng hoặc tag bot |
+| `/chat <nội dung>` | Chat Qwen2.5 local; cũng chat tự nhiên khi nhắn riêng hoặc tag bot |
 | `/setweather <thành phố>` | Thời tiết + icon + 3 ngày |
 | `/stock <mã>` | Giá, biến động, biểu đồ QuickChart |
 | `/news` | Tin mới kèm link + thumbnail |
@@ -92,8 +95,8 @@ Xác suất/pity đổi qua `GIFT_RATE_*`, `GIFT_PITY_*`. Kết quả quay lưu 
 ## 7. Bảo mật & giới hạn
 
 - Mật khẩu tạo ngẫu nhiên 16 ký tự, băm `scrypt` + salt 16 byte; chỉ gửi cho user một lần qua DM. File `data/users.json` không chứa mật khẩu plaintext và đã được gitignore.
-- Không spawn MCP server hay browser ngầm. Mọi request AI đi qua một hàng đợi; cache JSON tự dọn trên `/tmp`.
-- Model LFM2 support có trong node-llama-cpp 3.22; chưa test runtime vì thiếu file GGUF.
+- Không spawn MCP server hay browser ngầm. Chỉ spawn 1 tiến trình `llama-server` CPU, tự restart nếu chết, kill lúc bot tắt. Mọi request AI đi qua một hàng đợi; cache JSON tự dọn trên `/tmp`.
+- Giải nén binary cần `tar` (hoặc `unzip` nếu asset dạng zip) có sẵn trong image; bot báo rõ nếu thiếu. Không cần compiler/cmake. Test dùng HTTP mock nên không cần mạng/model.
 - Các lệnh game đã bị xóa theo yêu cầu.
 
 ## 8. Kiểm tra
