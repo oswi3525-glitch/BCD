@@ -1,0 +1,70 @@
+{
+  "updatedAt": "2026-11-26",
+  "note": "Bảng ngọc/trang bị/khắc chế Liên Minh Huyền Thoại (dữ liệu tĩnh, tham khảo). Tên tướng, ảnh và mô tả lấy từ Riot Data Dragon.",
+  "champions": [
+    {
+      "name": "Yasuo",
+      "aliases": ["yasuo"],
+      "runes": "Kiên Định: Conqueror – Thắng lợi – Huyết thống – Đồi lửa / Kiên Nghị: Giáp xương – Rèn luyện",
+      "build": "Lưỡi Hái Huyền Thoại, Giày Berserker, Vô Cực Kiếm, Kiếm Ma Youmuu, Rìu Mạng Đen",
+      "counters": ["Malzahar", "Annie", "Lissandra", "Yuumi", "Poppy"],
+      "tips": "Chơi quanh tường gió, đừng lao vào khi địch còn khống chế cứng."
+    },
+    {
+      "name": "Zed",
+      "aliases": ["zed"],
+      "runes": "Hắc Ám: Điện giật – Đánh bại – Máu mộ – Thợ săn đêm / Kiên Nghị: Đập vỡ nồi – Đồi lửa",
+      "build": "Kiếm Ma Youmuu, Giày Ionian, Rìu Mạng Đen, Edge of Night, Serpent's Fang",
+      "counters": ["Zhonyas", "Malzahar", "Lissandra", "Rengar", "Kayn"],
+      "tips": "Dùng bóng né chiêu khống chế, dọn sóng rồi roam hai đường."
+    },
+    {
+      "name": "Ahri",
+      "aliases": ["ahri"],
+      "runes": "Hắc Ám: Điện giật – Đánh bại – Máu mộ – Thợ săn đêm / Kiên Nghị: Đập vỡ nồi – Đồi lửa",
+      "build": "Mặt Nạ Luden, Giày Sorcerer, Trượng Pháp Sư, của Void, Giáp Zhonya",
+      "counters": ["Fizz", "Kassadin", "LeBlanc", "Yasuo", "Ekko"],
+      "tips": "Giữ chiêu E để né gank và bắt lẻ, đừng dùng chiêu cuối khi chưa rõ vị trí địch."
+    },
+    {
+      "name": "Katarina",
+      "aliases": ["kat", "katarina"],
+      "runes": "Hắc Ám: Điện giật – Đánh bại – Máu mộ – Thợ săn đêm / Kiên Nghị: Đập vỡ nồi – Đồi lửa",
+      "build": "Mặt Nạ Luden, Giày Sorcerer, Lịch Bích, Zhonya, Void Staff",
+      "counters": ["Malzahar", "Annie", "Lissandra", "Galio", "Pantheon"],
+      "tips": "Chờ địch dùng khống chế rồi mới vào bằng E, dọn sóng liên tục để roam."
+    },
+    {
+      "name": "Jinx",
+      "aliases": ["jinx"],
+      "runes": "Chính Xác: Hạt Đại Pháp – Overheal – Huyết thống – Coup de Grace / Hắc Ám: Tập trung",
+      "build": "Lưỡi Hái Huyền Thoại, Giày Berserker, Runaan's Hurricane, Infinity Edge",
+      "counters": ["Zed", "Kha'Zix", "Leona", "Nautilus", "Thresh"],
+      "tips": "Đứng sau đồng đội, dùng bẫy và rocket để kiểm soát giao tranh."
+    },
+    {
+      "name": "Lux",
+      "aliases": ["lux"],
+      "runes": "Hắc Ám: Điện giật – Đánh bại – Máu mộ – Thợ săn đêm / Kiên Nghị: Đập vỡ nồi – Đồi lửa",
+      "build": "Mặt Nạ Luden, Giày Sorcerer, Trượng Pháp Sư, Void Staff, Zhonya",
+      "counters": ["Fizz", "LeBlanc", "Kassadin", "Zed", "Ekko"],
+      "tips": "Chiêu Q là công cụ bắt lẻ chính; đứng xa và cảnh giác sát thủ."
+    },
+    {
+      "name": "Darius",
+      "aliases": ["darius"],
+      "runes": "Kiên Định: Conqueror – Thắng lợi – Huyết thống – Đồi lửa / Kiên Nghị: Giáp xương – Rèn luyện",
+      "build": "Rìu Mạng Đen, Giày Plated Steelcaps, Stridebreaker, Sterak's Gage",
+      "counters": ["Kennen", "Gwen", "Renekton", "Camille", "Vayne"],
+      "tips": "Chồng 5 stack rồi dùng chiêu cuối để dọn đường và tạo áp lực."
+    },
+    {
+      "name": "Fizz",
+      "aliases": ["fizz"],
+      "runes": "Hắc Ám: Điện giật – Đánh bại – Máu mộ – Thợ săn đêm / Kiên Nghị: Đập vỡ nồi – Đồi lửa",
+      "build": "Rocketbelt / Luden, Giày Sorcerer, Lịch Bích, Zhonya, Void Staff",
+      "counters": ["Malzahar", "Galio", "Lissandra", "Annie", "Pantheon"],
+      "tips": "Dùng E né chiêu quan trọng của địch rồi lao vào bằng chiêu cuối."
+    }
+  ]
+}

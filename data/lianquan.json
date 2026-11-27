@@ -1,0 +1,171 @@
+{
+  "updatedAt": "2026-11-26",
+  "note": "Dữ liệu tĩnh đối kháng Liên Quân. Có thể cập nhật thủ công hoặc thay bằng API cộng đồng qua MLBB_API_URL.",
+  "heroes": [
+    {
+      "name": "Nakroth",
+      "aliases": ["nak", "nakroth"],
+      "role": "Sát thủ / Đi rừng",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Nakroth.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Nakroth",
+      "counters": ["Arum", "Zephys", "Baldum", "Aleister", "Alice"],
+      "arcana": "Đỏ: Thép | Tím: Tốc đánh / Bạo chí | Lục: Hút máu",
+      "build": "Rìu Leviathan, Kiếm truy hồn, Nanh Fenrir, Giáp hộ mệnh, Mặt nạ Ma Tộc",
+      "tips": "Dùng chiêu 1 qua địa hình để gank sớm, né khống chế cứng trước khi vào giao tranh."
+    },
+    {
+      "name": "Violet",
+      "aliases": ["violet"],
+      "role": "Xạ thủ / Đường dưới",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Violet.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Violet",
+      "counters": ["Murad", "Nakroth", "Kriknak", "Aleister", "Zephys"],
+      "arcana": "Đỏ: Bạo chí | Tím: Tốc đánh | Lục: Hút máu",
+      "build": "Cung tà thần, Giày tốc độ, Kiếm Saint, Đại bác Shukaku, Huyết cực",
+      "tips": "Giữ khoảng cách, dùng chiêu 2 né đòn và luôn có hỗ trợ đi cùng."
+    },
+    {
+      "name": "Aleister",
+      "aliases": ["aleister", "alê"],
+      "role": "Pháp sư / Giữa, Hỗ trợ",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Aleister.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Aleister",
+      "counters": ["Murad", "Nakroth", "Quillen", "Zill", "Wonder Woman"],
+      "arcana": "Đỏ: Bạo chí phép | Tím: Xuyên phép | Lục: Hồi năng lượng",
+      "build": "Sách thánh, Gậy phép Tyrande, Vương miện Orphon, Mặt nạ Ma Tộc",
+      "tips": "Chiêu 2 khống chế cứng là chìa khóa; đứng sau tuyến trước để bắt lẻ."
+    },
+    {
+      "name": "Arum",
+      "aliases": ["arum"],
+      "role": "Đỡ đòn / Đường trên",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Arum.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Arum",
+      "counters": ["Florentino", "Hayate", "Violet", "Tel'Annas", "Lauriel"],
+      "arcana": "Đỏ: Máu | Tím: Phòng ngự | Lục: Hồi máu",
+      "build": "Giáp Gaia, Giày chống đòn, Khiên thần Aegis, Áo choàng băng giá",
+      "tips": "Dùng chiêu 1 kéo và chiêu cuối để tách rời sát thủ khỏi chủ lực."
+    },
+    {
+      "name": "Zephys",
+      "aliases": ["zephys"],
+      "role": "Đấu sĩ / Đi rừng",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Zephys.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Zephys",
+      "counters": ["Alice", "Baldum", "Thane", "Toro", "Arum"],
+      "arcana": "Đỏ: Thép | Tím: Tốc đánh | Lục: Hút máu",
+      "build": "Rìu Leviathan, Kiếm truy hồn, Giáp hộ mệnh, Nanh Fenrir",
+      "tips": "Càn giữa với chiêu cuối không bị chọn mục tiêu, ưu tiên bắt xạ thủ."
+    },
+    {
+      "name": "Baldum",
+      "aliases": ["baldum"],
+      "role": "Đỡ đòn / Hỗ trợ",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Baldum.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Baldum",
+      "counters": ["Nakroth", "Zephys", "Murad", "Quillen", "Kriknak"],
+      "arcana": "Đỏ: Máu | Tím: Phòng ngự | Lục: Hồi máu",
+      "build": "Khiên thần Aegis, Giày chống đòn, Giáp Gaia, Áo choàng băng giá",
+      "tips": "Chiêu cuối khống chế diện rộng là công cụ mở giao tranh rất tốt."
+    },
+    {
+      "name": "Thane",
+      "aliases": ["thane"],
+      "role": "Đỡ đòn / Đường trên",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Thane.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Thane",
+      "counters": ["Nakroth", "Zephys", "Murad", "Quillen", "Hayate"],
+      "arcana": "Đỏ: Máu | Tím: Phòng ngự | Lục: Hồi máu",
+      "build": "Giáp Gaia, Giày chống đòn, Khiên thần Aegis, Mộc Giáp",
+      "tips": "Dùng chiêu 2 chặn đường rút và bảo vệ xạ thủ bằng chiêu cuối."
+    },
+    {
+      "name": "Alice",
+      "aliases": ["alice"],
+      "role": "Pháp sư / Hỗ trợ",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Alice.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Alice",
+      "counters": ["Nakroth", "Zephys", "Murad", "Quillen", "Kriknak"],
+      "arcana": "Đỏ: Bạo chí phép | Tím: Xuyên phép | Lục: Hồi năng lượng",
+      "build": "Sách thánh, Vương miện Orphon, Gậy phép Tyrande, Giáp Gaia",
+      "tips": "Chiêu cuối khống chế cứng diện rộng, rất mạnh khi địch có nhiều sát thủ."
+    },
+    {
+      "name": "Murad",
+      "aliases": ["murad"],
+      "role": "Sát thủ / Đi rừng",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Murad.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Murad",
+      "counters": ["Aleister", "Gildur", "Alice", "Baldum", "Veera"],
+      "arcana": "Đỏ: Thép | Tím: Bạo chí | Lục: Hút máu",
+      "build": "Rìu Leviathan, Kiếm truy hồn, Nanh Fenrir, Giáp hộ mệnh",
+      "tips": "Dùng chiêu cuối để né khống chế rồi dồn sát thương chủ lực địch."
+    },
+    {
+      "name": "Maloch",
+      "aliases": ["maloch"],
+      "role": "Đấu sĩ / Đường trên",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Maloch.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Maloch",
+      "counters": ["Zephys", "Omen", "Amily", "Florentino", "Hayate"],
+      "arcana": "Đỏ: Thép | Tím: Tốc đánh | Lục: Hút máu",
+      "build": "Giáp Gaia, Kiếm truy hồn, Nanh Fenrir, Khiên thần Aegis",
+      "tips": "Chiêu 2 gây sát thương theo máu, càng trâu càng mạnh ở giao tranh dài."
+    },
+    {
+      "name": "Krixi",
+      "aliases": ["krixi", "kri"],
+      "role": "Pháp sư / Giữa",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Krixi.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Krixi",
+      "counters": ["Murad", "Nakroth", "Quillen", "Zill", "Wonder Woman"],
+      "arcana": "Đỏ: Bạo chí phép | Tím: Xuyên phép | Lục: Hồi năng lượng",
+      "build": "Sách thánh, Gậy phép Tyrande, Vương miện Orphon, Mặt nạ Ma Tộc",
+      "tips": "Dồn chiêu 2 + chiêu cuối để dọn lính và áp lực đường giữa."
+    },
+    {
+      "name": "Hayate",
+      "aliases": ["hayate"],
+      "role": "Xạ thủ / Đường dưới",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Hayate.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Hayate",
+      "counters": ["Arum", "Baldum", "Thane", "Alice", "Gildur"],
+      "arcana": "Đỏ: Bạo chí | Tím: Tốc đánh | Lục: Hút máu",
+      "build": "Cung tà thần, Giày tốc độ, Kiếm Saint, Đại bác Shukaku",
+      "tips": "Tàng hình từ chiêu 2 để tiếp cận và dọn góc bản đồ an toàn."
+    },
+    {
+      "name": "Florentino",
+      "aliases": ["florentino", "flo"],
+      "role": "Đấu sĩ / Đường trên",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Florentino.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Florentino",
+      "counters": ["Alice", "Baldum", "Thane", "Arum", "Gildur"],
+      "arcana": "Đỏ: Thép | Tím: Tốc đánh | Lục: Hút máu",
+      "build": "Kiếm truy hồn, Giáp Gaia, Nanh Fenrir, Giáp hộ mệnh",
+      "tips": "Xoay tua kiếm để hồi máu liên tục, đừng vào giao tranh khi chưa có kiếm."
+    },
+    {
+      "name": "Lauriel",
+      "aliases": ["lauriel"],
+      "role": "Pháp sư / Giữa",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Lauriel.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Lauriel",
+      "counters": ["Nakroth", "Murad", "Quillen", "Zill", "Zephys"],
+      "arcana": "Đỏ: Bạo chí phép | Tím: Xuyên phép | Lục: Hồi năng lượng",
+      "build": "Sách thánh, Vương miện Orphon, Gậy phép Tyrande, Mặt nạ Ma Tộc",
+      "tips": "Chiêu cuối miễn chọn mục tiêu giúp né chiêu khống chế rồi dồn sát thương."
+    },
+    {
+      "name": "Veera",
+      "aliases": ["veera"],
+      "role": "Pháp sư / Hỗ trợ",
+      "image": "https://arenaofvalor.fandom.com/wiki/Special:FilePath/Veera.png?width=300",
+      "wiki": "https://arenaofvalor.fandom.com/vi/wiki/Veera",
+      "counters": ["Murad", "Nakroth", "Quillen", "Kriknak", "Zill"],
+      "arcana": "Đỏ: Bạo chí phép | Tím: Xuyên phép | Lục: Hồi năng lượng",
+      "build": "Sách thánh, Gậy phép Tyrande, Vương miện Orphon, Mặt nạ Ma Tộc",
+      "tips": "Ngủ địch bằng chiêu cuối rồi phối hợp đồng đội dọn góc bản đồ."
+    }
+  ]
+}

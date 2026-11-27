@@ -1,0 +1,39 @@
+{
+  "name": "bnd-bitnetdiscord",
+  "version": "2.0.0",
+  "description": "BND (BitNetDiscord) - Discord bot chay LFM2-350M GGUF truc tiep bang node-llama-cpp",
+  "type": "module",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "register": "node scripts/registerCommands.js",
+    "check": "node --check bot.js && for f in commands/*.js services/*.js utils/*.js scripts/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@discordjs/rest": "^2.6.0",
+    "@discordjs/voice": "^0.19.0",
+    "axios": "^1.12.2",
+    "cheerio": "^1.1.2",
+    "discord-api-types": "^0.38.39",
+    "discord.js": "^14.23.2",
+    "dotenv": "^17.2.2",
+    "fast-xml-parser": "^5.2.5",
+    "ffmpeg-static": "^5.3.0",
+    "node-llama-cpp": "^3.22.4",
+    "opusscript": "^0.0.8",
+    "puppeteer": "^24.22.0",
+    "quickchart-js": "^4.0.0",
+    "vnstock-js": "^2.0.0",
+    "yt-dlp-exec": "^1.0.2"
+  },
+  "allowScripts": {
+    "node-llama-cpp@3.22.4": true,
+    "ffmpeg-static@5.3.0": true,
+    "yt-dlp-exec@1.0.2": true,
+    "protobufjs@7.6.6": true
+  }
+}
