@@ -47,7 +47,7 @@ function rateLimited(userId) {
 
 client.once(Events.ClientReady, async (readyClient) => {
   console.log(`✅ ${readyClient.user.tag} online | ${readyClient.guilds.cache.size} server`);
-  readyClient.user.setActivity('/help · LFM2 350M', { type: 0 }).catch(() => {});
+  readyClient.user.setActivity('/help · LFM2 350M', { type: 0 });
 
   users.init();
   music.initMusic(readyClient);
@@ -171,7 +171,7 @@ try {
 ctx.modelLoad = ai.loadModel()
   .then((ready) => {
     if (!ready) console.warn('[AI] Chưa có model LFM2; các lệnh khác vẫn dùng được.');
-    else client.user?.setActivity('/help · LFM2 350M', { type: 0 }).catch(() => {});
+    else client.user?.setActivity('/help · LFM2 350M', { type: 0 });
   })
   .catch((error) => console.error('[AI] Tải model nền thất bại:', error?.message ?? error));
 
